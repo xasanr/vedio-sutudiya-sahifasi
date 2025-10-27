@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   
+    <canvas id="confetti"></canvas>
+    <div class="intro">
+        <h1 class="title" id="animatedTitle">🎥Hasanbek video Studio 🎉</h1>
+        <p class="subtitle"> To'yingiz -bizning san'at asarlarimiz</p>
+
+    <button class="btn" onclick="startVideo()"> ▶️
+         Video ko'rish
+    </button>
+        </div>
+
+        <div class="video-section" id="videoSection">
+            <video src="your-wedding-vedeo.mp4"controls autoplay></video>
+
+        </div>
+        
+        <script>
+            const title=document.getElementById("animatedTitle");
+            const text=title.textContent;
+            textContent="";
+            [...text].forEach((car,i)=> {
+                const span= document.createElement('span');
+                span.textContent=char;
+                span.style.animationDelay ='${i*0.1}s';
+                title.appendChild(span);
+            })
+
+            const canvas = document.getElementById("confetti");
+            const ctx =canvas.getContext("2d");
+            let W =window.innerWidth;
+            let H = window.innerHeight;
+            canvas.width =W; canvas.height =H;
+           const confittis =[]
+
+           for(let i=0;i<150;i++){
+            confittis.push({
+                x:Math.random()*W,
+                y:Math.random()*H-H,
+                r:Math.random()*6+2,
+                d:Math.random()*20+10,
+                color:'hsl(${Math.random() *360},100% ,60%)',
+                tilt:Math.random()*10-10
+            });
+           }
+           function drawConfetti() {
+            ctx: clearRect(0,0,W,H);
+            Confetti.forEach(с =>{
+                ctx.beginPath();
+                ctx.arc(c.x,c.y,c.r,0,Math.pl*2,false);
+                ctx.fillStyle=c.color;
+                ctx.fill();
+            })
+            updateConfetti();
+        }
+
+        function updateConfetti(){
+            c.y=Math.cos(c.d)+2;
+             c.y+=Math.sin(c.d);
+             if(c.y > H){
+             c.y=-10;
+             c.x=Math.random()*W;
+        }
+    }
+function animateConfettai() {
+    drawConfetti();
+requestAnimationFrame(animateConfetti) 
+   
+    
+
+    
+}
+awConfetti(); 
+
+
+
+function startVideo() {
+
+    document.querySelector( '.intro').classList.add('fade-out');
+    setTimeout(() =>{
+        
+    
+        
+    document.getElementById('VideoSection').style.display='flex';
+    },1200);
+}
+
+    window.onresize =()=>{
+        W=window.innerWidth;
+        H=window.innerHeight;
+        canvas.width=W;
+        canvas.height=H;
+    };
+
+  </script>
+
+
+</body>  
+</html>

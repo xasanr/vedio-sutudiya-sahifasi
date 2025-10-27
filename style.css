@@ -1,0 +1,127 @@
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #000000, #111111, #000000);
+    font-family: 'Poppins,' sans-serif;
+    color: white;
+}
+
+#confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.intro {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    top: 40%;
+    transform: translateY(-50%);
+    animation: fadeln 2s ease;
+}
+
+.title span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: letterPop 0.5s forwards;
+
+}
+
+@keyframes letterPop {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    text-shadow: 0 015px #ffb300, 0 030px #ff0000;
+    animation: glow 2s infinite alternate, flat 4s ease-in-out infinite;
+}
+
+.subtitle {
+    font-size: 1.3rem;
+    color: #eee;
+    margin-top: 15px;
+    opacity: 0;
+    animation: fadelenUp 2s forwards;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 32px;
+    background: initial-gradient(90deg,#ffb300,#ff0000);
+    color: rgb(107, 84, 20);
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 1.2rem;
+    box-shadow: 0 0.20px #ffb300;
+    animation: pulse 1.5s infinite;
+    transition: 0.3s;
+
+}
+
+.btn:hover{
+    transform: scale(1.1);
+    box-shadow: 0 0 30px gold;
+}
+.video-section{
+display: none;
+justify-content: center;
+align-items: center;
+height: 100vh;
+background: black;
+z-index: 10;
+}
+video{
+    width: 80%;
+    border: 3px solid gold;
+    border-radius: 10px;
+    box-shadow: 0 0 30px gold;
+} 
+.fede-out{
+    animation: fadeQut 1s forwards;
+}
+
+@keyframes glow{
+    0%{text-shadow:0 0 10px #ffb300,0 0 20px,#ff0000;}
+    100% {text-shadow: 0 0 30px #ff0000,0 0 50px  #ffb300;}
+}
+
+@keyframes float {
+    0%, 100%{transform: translateY(0);}
+    50% {transform: translateY(-8px);}
+}
+
+@keyframes pulse {
+    0%{transform: scale(1);box-shadow: 0 0 20px #ffb300;}
+    50%{transform: scale(1.05); box-shadow: 0 0 40px #ff0000;}
+100%{transform: scale(1);box-shadow: 0 0 20px #ffb300;}
+
+}
+
+@keyframes fadelnUp{
+    from{opacity: 0; transform: translateY(30px);}
+    to{opacity: 1; transform: translateY(0);}
+
+}
+
+@keyframes fadeln{
+    from{opacity: 0; transform: scale(0.9);}
+    to{opacity: 1; transform: scale(1);}
+}
+
+@keyframes fadeQut{
+    from{opacity: 1;}
+    to{opacity: 0;}
+}
